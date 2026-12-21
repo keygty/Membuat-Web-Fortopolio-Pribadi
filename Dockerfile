@@ -10,3 +10,4 @@ RUN touch database/database.sqlite
 RUN chown -R www-data:www-data storage bootstrap/cache database
 RUN printf '<VirtualHost *:80>\nDocumentRoot /var/www/html/public\n<Directory /var/www/html/public>\nAllowOverride All\nRequire all granted\n</Directory>\n</VirtualHost>\n' > /etc/apache2/sites-available/000-default.conf
 EXPOSE 80
+CMD bash -c "php artisan migrate --force && apache2-foreground"
